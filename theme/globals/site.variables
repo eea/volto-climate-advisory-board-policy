@@ -61,3 +61,11 @@
 
 @largeMonitorBreakpoint: 1312px;
 @laptopMonitorBreakpoint: @widescreenMonitorBreakpoint;
+
+/*-------------------
+    Focus
+--------------------*/
+
+/* Used by Volto's pastanaga extras/focus.less (Volto >= 18.36.0) */
+@innerFocusShadow: transparent;
+@outerFocusOutline: var(--focus-visible, @blue-3);
