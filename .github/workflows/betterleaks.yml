@@ -29,6 +29,7 @@ jobs:
         uses: dortort/betterleaks-action@v0.1.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          version: v1.10.1 # 2.x removed --report-format
           scan-mode: dir
           scan-path: .
           config: .gitleaks.toml
