@@ -24,6 +24,15 @@ import '@cypress/code-coverage/support';
 // Fail Fast
 import 'cypress-fail-fast';
 
+// ResizeObserver loop errors are benign browser notifications (no callback
+// was lost), but Cypress treats them as uncaught app exceptions.
+Cypress.on('uncaught:exception', (error) => {
+  if (/ResizeObserver loop/.test(error.message)) {
+    return false;
+  }
+  return undefined;
+});
+
 export const slateBeforeEach = (contentType = 'Document') => {
   cy.intercept('GET', `/**/*?expand*`).as('content');
   cy.autologin();
