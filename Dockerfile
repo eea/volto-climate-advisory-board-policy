@@ -41,7 +41,10 @@ USER node
 COPY --chown=node:node ./ /app/src/addons/${ADDON_PATH}/
 
 RUN /setupAddon
-RUN yarn add jest-junit
+# Pack git dependencies with the Yarn 1 already in the image instead of
+# downloading it from classic.yarnpkg.com
+RUN echo "yarnPath: $(ls /opt/yarn-v1*/lib/cli.js)" > ~/.yarnrc.yml
+RUN yarn add jest-junit || (cat /tmp/xfs-*/pack.log; exit 1)
 RUN yarn install
 
 ENTRYPOINT ["yarn"]
