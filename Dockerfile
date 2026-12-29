@@ -41,10 +41,10 @@ USER node
 COPY --chown=node:node ./ /app/src/addons/${ADDON_PATH}/
 
 RUN /setupAddon
-# Pack git dependencies with the Yarn 1 already in the image instead of
-# downloading it from classic.yarnpkg.com
-RUN echo "yarnPath: $(ls /opt/yarn-v1*/lib/cli.js)" > ~/.yarnrc.yml
-RUN yarn add jest-junit || (cat /tmp/xfs-*/pack.log; exit 1)
+# volto-eea-website-theme takes volto-subsites 4.0.2 from git, which makes Yarn
+# download Yarn 1 to pack it. Use the same version from npm instead.
+RUN npm pkg set "resolutions.volto-subsites=4.0.2"
+RUN yarn add jest-junit
 RUN yarn install
 
 ENTRYPOINT ["yarn"]
